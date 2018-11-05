@@ -1,1 +1,3 @@
-Welcome to the AsusSMC wiki!
+# Welcome to the AsusSMC wiki!
+
+[[Installation Instruction]]
