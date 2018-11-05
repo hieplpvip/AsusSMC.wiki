@@ -1,0 +1,1 @@
+<a href="https://paypal.me/hieplpvip"><img src="https://github.com/hieplpvip/ASUS-ZENBOOK-HACKINTOSH/raw/master/wiki/paypal-me-300x300-jpg.png" width="100" height="100" alt="Donate me"></a>
