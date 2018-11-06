@@ -93,7 +93,7 @@ Method (SKBV, 1, NotSerialized)
 }
 ```
 ### 1.3. Patching Fn keys
-Reboot after finish previous part, and check which Fn keys aren't working. Apply patches you need:
+Reboot after finishing previous part, and check which Fn keys aren't working. Apply patches you need:
 ```
 # Replacing method _Q0A for F1 key to work
 into Method label _Q0A replace_content begin 
