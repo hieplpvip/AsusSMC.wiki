@@ -23,3 +23,6 @@ If you're using another one, create a new issue and post your DSDT.
 Reboot after finishing previous part, check which Fn keys aren't working then apply necessary patches.
 ## 2. Installing AsusSMCDaemon (only if you have Sleep and Airplane Fn keys)
 Run `install_daemon.sh` as root
+
+
+_I have spent a huge amount of time working on this kext. If you like my work, please consider donating me some coffee. Donations are not required but greatly appreciated!_
