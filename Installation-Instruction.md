@@ -65,50 +65,32 @@ Method (ALSC, 0, NotSerialized)\n
 end;
 ```
 ### 1.2. Patching keyboard backlight
-Add this  to device `ATKD`:
+* Patch for Broadwell:
 ```
-Name (KBPW, Buffer ()
-{
-    0x00, 0x10, 0x20, 0x30, 0x40, 0x50, 0x60, 0x70, 0x80, 0x90, 0xA0, 0xB0, 0xC0, 0xD0, 0xE0, 0xF0, 0xFF
-})
-
-Method (SKBV, 1, NotSerialized)
-{
-    KBLV = Arg0 / 16;
-    <custom code>
-    Return (Arg0)
-}
+into method label SKBV parent_label ATKD remove_entry;
+into device label ATKD insert begin
+Method (SKBV, 1, NotSerialized)\n
+{\n
+    KBLV = Arg0 / 16\n
+    ^^PCI0.LPCB.EC0.WRAM (0x04B1, Arg0)\n
+    Return (Arg0)\n
+}\n
+end;
 ```
-Replace `<custom code>` with the code in the first `if statement` in method `SLKB`. Also, replace `PWKB` with `KBPW`.
-
-For example, on KabyLake method `SLKB` is:
+* Patch for KabyLake/KabyLake-R:
 ```
-Method (SLKB, 1, NotSerialized)
-{
-    Store (And (Arg0, 0x7F), KBLV)
-    If (And (Arg0, 0x80))
-    {
-        Store (0x0900, Local0)
-        Add (Local0, 0xF0, Local0)
-        WRAM (Local0, KBLV)
-        Store (DerefOf (Index (PWKB, KBLV)), Local0)
-    }
-    Else
-    {
-        Store (Zero, Local0)
-    }
-
-    ST9E (0x1F, 0xFF, Local0)
-    Return (One)
-}
+into method label SKBV parent_label ATKD remove_entry;
+into device label ATKD insert begin
+Method (SKBV, 1, NotSerialized)\n
+{\n
+    KBLV = Arg0 / 16\n
+    WRAM (0x09F0, KBLV)\n
+    ST9E (0x1F, 0xFF, Arg0)\n
+    Return (Arg0)\n
+}\n
+end;
 ```
-Therefore, `<custom code>` would be:
-```
-    Store (0x0900, Local0)
-    Add (Local0, 0xF0, Local0)
-    WRAM (Local0, KBLV)
-    Store (DerefOf (Index (KBPW, KBLV)), Local0)
-```
+If you're using another platform, create a new issue and post your DSDT.
 ### 1.3. Patching Fn keys
 Reboot after finishing previous part, and check which Fn keys aren't working. Apply patches you need:
 ```
