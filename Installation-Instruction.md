@@ -75,22 +75,39 @@ Name (KBPW, Buffer ()
 Method (SKBV, 1, NotSerialized)
 {
     KBLV = Arg0 / 16;
-    <Customizable code>
+    <custom code>
     Return (Arg0)
 }
 ```
-Replace `<Customizable code>` with those in the first if statement in method `SLKB`, and replace `PWKB` with `KBPW`.
-For example, on KabyLake it looks like this:
+Replace `<custom code>` with the code in the first `if statement` in method `SLKB`. Also, replace `PWKB` with `KBPW`.
+
+For example, on KabyLake method `SLKB` is:
 ```
-Method (SKBV, 1, NotSerialized)
+Method (SLKB, 1, NotSerialized)
 {
-    KBLV = Arg0 / 16;
-    Local0 = 0x0900
-    Local0 += 0xF0
-    WRAM (Local0, KBLV)
-    Local0 = DerefOf (KBPW [KBLV])
-    Return (Arg0)
+    Store (And (Arg0, 0x7F), KBLV)
+    If (And (Arg0, 0x80))
+    {
+        Store (0x0900, Local0)
+        Add (Local0, 0xF0, Local0)
+        WRAM (Local0, KBLV)
+        Store (DerefOf (Index (PWKB, KBLV)), Local0)
+    }
+    Else
+    {
+        Store (Zero, Local0)
+    }
+
+    ST9E (0x1F, 0xFF, Local0)
+    Return (One)
 }
+```
+Therefore, `<custom code>` would be:
+```
+    Store (0x0900, Local0)
+    Add (Local0, 0xF0, Local0)
+    WRAM (Local0, KBLV)
+    Store (DerefOf (Index (KBPW, KBLV)), Local0)
 ```
 ### 1.3. Patching Fn keys
 Reboot after finishing previous part, and check which Fn keys aren't working. Apply patches you need:
