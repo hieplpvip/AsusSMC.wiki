@@ -18,8 +18,21 @@ Then find method `ALSC` and check if it's in device `ATKD`. If not, apply patch 
 ### 1.2. Patching keyboard backlight
 Choose the patch corresponding to the CPU you're using.
 
-If you're using another one, create a new issue and post your DSDT.
+If your CPU is not listed, create a new issue and post your DSDT.
 ### 1.3. Patching Fn keys
 Reboot after finishing previous part, check which Fn keys aren't working then apply necessary patches.
+
+Note that the patches assume your keyboard layout is:
+```
+F1: Sleep
+F2: Airplane mode
+F3/F4: Decrease/Increase keyboard backlight
+F5/F6: Decrease/Increase screen backlight
+F7: Turn off screen
+F8: Switch monitor
+F9: Enable/Disable trackpad
+F10/F11/F12: Mute/Decrease/Increase volume
+```
+If your keyboard backlight is different (i.e. on Whiskey Lake), create a new issue and post your DSDT.
 ## 2. Installing AsusSMCDaemon (only if you have Sleep and Airplane Fn keys)
 Run `install_daemon.sh` as root
