@@ -2,6 +2,7 @@
 In order to follow this instruction, you must know how to patch DSDT with MaciASL. If not, read [this](https://www.tonymacx86.com/threads/guide-patching-laptop-dsdt-ssdts.152573/)
 
 ## 0. Install AsusSMC together with VirtualSMC and Lilu
+**Note:** AsusSMC is a replacement of AsusNBFnKeys. If you have AsusNBFnKeys installed, please remove it.
 ## 1. Patching DSDT
 Firstly, please add the AsusSMC patch repository to MaciASL
 - Open MaciASL and navigate to the preferences.
