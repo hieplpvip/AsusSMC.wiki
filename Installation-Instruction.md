@@ -34,6 +34,8 @@ F8: Switch monitor
 F9: Enable/Disable trackpad
 F10/F11/F12: Mute/Decrease/Increase volume
 ```
-If your keyboard layout is different (i.e. on Whiskey Lake), create a new issue and post your DSDT.
+If your keyboard layout is different (i.e. on Whiskey Lake), create a new issue and post your DSDT. 
+
+For Asus ZenBook UX333FN, refer to [this](https://github.com/hieplpvip/AsusSMC/issues/13).
 ## 2. Installing AsusSMCDaemon (only if you have Sleep and Airplane Fn keys)
 Run `install_daemon.sh` as root
