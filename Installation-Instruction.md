@@ -10,12 +10,10 @@ Firstly, please add the AsusSMC patch repository to MaciASL
 - In the name column write AsusSMC and put `http://raw.github.com/hieplpvip/AsusSMC/master` as the URL.
 - Close the preferences window.
 ### 1.1. Patching ALS
-### 1.1.1. If your laptop doesn't have ALS
-You need to fake one. Apply patch `[als] Fake ALS`
-### 1.1.2. If your laptop has ALS
-First, apply patch `[als] Patch ALSS`
+If your laptop doesn't have ALS, you need to fake one. Apply patch `[als] Fake ALS`
 
-Then find method `ALSC` and check if it's in device `ATKD`. If not, apply patch `[als] Patch ALSC`
+If your laptop has ALS, no need to do anything.
+
 ### 1.2. Patching keyboard backlight
 Choose the patch corresponding to the CPU you're using.
 
@@ -34,8 +32,7 @@ F8: Switch monitor
 F9: Enable/Disable trackpad
 F10/F11/F12: Mute/Decrease/Increase volume
 ```
-If your keyboard layout is different (i.e. on Whiskey Lake), create a new issue and post your DSDT. 
+If your keyboard layout is different (i.e. on Whiskey Lake or Ice Lake), read [this](../Custom-Fn-Keys-Patching)
 
-For Asus ZenBook UX333FN, refer to [this](https://github.com/hieplpvip/AsusSMC/issues/13).
 ## 2. Installing AsusSMCDaemon (only if you have Sleep and Airplane Fn keys)
 Run `install_daemon.sh` as root
