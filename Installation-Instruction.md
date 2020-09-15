@@ -17,9 +17,10 @@ If your laptop has ALS, no need to do anything.
 ### 1.2. Patching keyboard backlight
 Choose the patch corresponding to the CPU you're using.
 
-If your CPU is not listed, create a new issue and post your DSDT.
+If your CPU is not listed, try creating a patch yourself by following [this guide](Custom-Keyboard-Backlight-Patching) or open a new issue and post your DSDT if you can't.
+
 ### 1.3. Patching Fn keys
-Reboot after finishing previous part, check which Fn keys aren't working then apply necessary patches.
+Reboot after finishing the previous part, check which Fn keys aren't working then apply necessary patches.
 
 Note that the patches assume your keyboard layout is:
 ```
